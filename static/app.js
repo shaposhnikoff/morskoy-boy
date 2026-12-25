@@ -194,13 +194,17 @@ function connect() {
       sessionStorage.token = msg.token;
       history.replaceState(null, "", "/");
     } else if (msg.type === "state") {
-      if (state && msg.history.length > state.history.length) tone(msg.history.at(-1).result);
+      const shot = state && msg.history.length > state.history.length && msg.history.at(-1);
       if (state?.phase !== msg.phase) {
         selected = -1;
         window.scrollTo(0, 0);
       }
       state = msg;
       render();
+      if (shot) {
+        tone(shot.result);
+        if (shot.result !== "miss") explode(shot);
+      }
     }
   };
   ws.onclose = (e) => {
@@ -220,6 +224,32 @@ connect();
 window.addEventListener("pageshow", (e) => {
   if (e.persisted && ws.readyState === WebSocket.OPEN && sessionStorage.token) ws.close();
 });
+
+// Only animate a fresh server-confirmed hit, never a restored board or a local guess.
+function explode({ who, cell, result }) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const board = $(who === state.me ? ".board.enemy" : ".board.own");
+  const sunk = state.players[1 - who].board.sunk;
+  const cells = result === "sunk" ? sunk.find((ship) => ship.includes(cell)) : [cell];
+  const origin = cells.indexOf(cell);
+  cells.forEach((pos, i) => {
+    const blast = document.createElement("div");
+    blast.className = "blast";
+    blast.setAttribute("aria-hidden", "true");
+    blast.style.animationDelay = Math.abs(i - origin) * 105 + "ms";
+    for (let j = 0; j < 12; j++) {
+      const particle = document.createElement("i");
+      particle.className = j % 2 ? "spark" : "flame";
+      particle.style.setProperty("--angle", 30 * j + Math.random() * 20 + "deg");
+      particle.style.setProperty("--reach", 0.8 + Math.random() * 0.45);
+      blast.append(particle);
+    }
+    blast.addEventListener("animationend", (event) => {
+      if (event.animationName === "impact") blast.remove();
+    });
+    board.querySelector(`[data-cell="${pos}"]`).append(blast);
+  });
+}
 
 // Render a slice of a top-down hull in each occupied cell, keeping each cell clickable.
 function deck(ship, cell, n) {

@@ -986,3 +986,116 @@ dialog p {
 .deck.vertical {
   transform: rotate(90deg);
 }
+
+/* Keep the burst anchored to its cell, even when the board changes size. */
+#room .target,
+#room .defense {
+  overflow: hidden;
+}
+.cell.hit:has(.blast) {
+  overflow: visible;
+  z-index: 1;
+}
+.blast,
+.blast::before,
+.blast::after,
+.blast i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.blast {
+  z-index: 1;
+  animation: impact 850ms ease-out both;
+}
+.blast::before,
+.blast::after {
+  content: "";
+}
+.blast::before {
+  border: 2px solid #ffe7b8;
+  box-shadow:
+    0 0 6px #ffb032,
+    inset 0 0 8px #ff872a;
+  animation: shockwave 480ms ease-out both;
+}
+.blast::after {
+  background: radial-gradient(#fff 6%, #fff9bb 28%, #ffb731 44%, #ff5300aa 55%, transparent 72%);
+  animation: flash 420ms ease-out both;
+}
+.flame {
+  background: radial-gradient(#fffa99 5%, #ffaa16 29%, #ff5816 48%, #ba311088 59%, transparent 72%);
+  animation: fireball 630ms ease-out both;
+}
+.spark {
+  background: linear-gradient(transparent, #ff982d 55%, #fff9c3);
+  animation: eject 560ms ease-out both;
+}
+.blast::before,
+.blast::after,
+.blast i {
+  animation-delay: inherit;
+}
+@keyframes impact {
+  0% {
+    opacity: 0;
+  }
+  5%,
+  58% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes flash {
+  0% {
+    transform: scale(0.2);
+  }
+  28% {
+    transform: scale(1.85);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+}
+@keyframes shockwave {
+  from {
+    transform: scale(0.45);
+  }
+  to {
+    transform: scale(2.9);
+    opacity: 0;
+  }
+}
+@keyframes fireball {
+  0% {
+    transform: translateY(0) rotate(var(--angle)) translateY(0) scale(0.12);
+  }
+  38% {
+    transform: translateY(-8%) rotate(var(--angle)) translateY(calc(54% * var(--reach))) scale(1.06);
+    filter: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-65%) rotate(var(--angle)) translateY(calc(66% * var(--reach))) scale(0.68);
+    filter: grayscale(1) brightness(0.45);
+    opacity: 0;
+  }
+}
+@keyframes eject {
+  from {
+    transform: translateY(0) rotate(var(--angle)) translateY(0) scale(0.11, 0.55);
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(34%) rotate(var(--angle)) translateY(calc(190% * var(--reach)))
+      scale(0.05, 0.26);
+    opacity: 0;
+  }
+}
