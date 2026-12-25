@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1b2c" />
+    <title>Морской бой</title>
+    <link rel="icon" href="anchor.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div id="brand"><img src="anchor.svg" alt="" />Морской бой</div>
+      <div class="tools">
+        <button id="audio" aria-label="Включить звук"></button>
+        <button id="help"><i data-icon="book"></i>Правила<span> игры</span></button>
+        <button id="exit" hidden><i data-icon="exit"></i>Выйти</button>
+      </div>
+    </header>
+    <main id="home">
+      <div class="logo">
+        <div class="crest"><b></b><img src="anchor.svg" alt="" /><b></b></div>
+        <h1>Морской бой</h1>
+      </div>
+      <form class="panel" id="lobby">
+        <nav>
+          <button type="button" id="create" aria-pressed="true">
+            <i data-icon="plus"></i>Создать игру
+          </button>
+          <button type="button" id="join" aria-pressed="false">
+            <i data-icon="enter"></i>Войти по коду
+          </button>
+        </nav>
+        <label for="name">Ваш позывной</label>
+        <div class="input">
+          <i data-icon="user"></i
+          ><input id="name" maxlength="18" placeholder="Капитан" autocomplete="nickname" />
+        </div>
+        <div id="settings">
+          <div class="label">Размер поля</div>
+          <div id="sizes"></div>
+          <div class="label fleetLabel">Состав флота <small id="total"></small></div>
+          <div id="fleet"></div>
+        </div>
+        <div id="byCode" hidden>
+          <label for="code">Код комнаты</label>
+          <div class="input">
+            <i data-icon="hash"></i
+            ><input
+              id="code"
+              autocapitalize="characters"
+              placeholder="ABCDE"
+              autocomplete="off"
+              maxlength="5"
+              spellcheck="false"
+            />
+          </div>
+          <p>Введите код, который видит создатель игры на экране расстановки.</p>
+        </div>
+        <button class="primary" id="submit" disabled>
+          <span>Создать комнату</span><i data-icon="arrow"></i>
+        </button>
+      </form>
+      <div id="network"><em></em><i data-icon="wifi"></i><span>Подключение…</span></div>
+    </main>
+    <main id="room" hidden></main>
+    <dialog id="rules">
+      <button class="close" aria-label="Закрыть"><i data-icon="close"></i></button>
+      <h2>Правила игры</h2>
+      <h3>01 &nbsp; Подключение</h3>
+      <p>
+        Создайте комнату и передайте другу QR-код, ссылку или код комнаты. Оба устройства должны иметь
+        доступ к серверу по сети.
+      </p>
+      <h3>02 &nbsp; Расстановка</h3>
+      <p>
+        Корабли стоят по горизонтали или вертикали и не касаются друг друга даже углами. Можно
+        перемешать флот или выбрать корабль и нажать на клетку для его начала. Повторное нажатие на
+        корабль поворачивает его.
+      </p>
+      <h3>03 &nbsp; Бой</h3>
+      <p>
+        Когда оба игрока готовы, первым стреляет создатель комнаты. Нажмите на клетку поля соперника.
+        Попадание даёт ещё один ход. После промаха стреляет соперник.
+      </p>
+      <p>
+        Крест означает попадание, точка обозначает промах. Вокруг потопленного корабля автоматически
+        отмечается вода. Побеждает тот, кто первым потопит весь флот соперника. В реванше право первого
+        хода переходит другому игроку.
+      </p>
+    </dialog>
+    <dialog id="confirm">
+      <h2>Покинуть комнату?</h2>
+      <p>Партия завершится для обоих игроков.</p>
+      <div class="row">
+        <button class="close">Остаться</button><button class="primary" id="leave">Выйти</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <div id="offline" hidden>Восстанавливаем связь…</div>
+  </body>
+</html>

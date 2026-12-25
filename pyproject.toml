@@ -1,0 +1,19 @@
+[project]
+name = "morskoy-boy"
+version = "0.1.0"
+description = "Морской бой для двух браузеров в локальной сети"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.34,<1",
+    "segno>=1.6,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx2", "ruff>=0.11"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
